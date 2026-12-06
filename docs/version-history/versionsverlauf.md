@@ -1,5 +1,23 @@
 # Versionsverlauf
 
+## Version 1.1.2586 - 2026-12-06
+
+**Title:** 🏠 Start screen no longer redraws on every Home Assistant update
+
+**Tags:** performance, start-screen, refactoring
+
+- The start screen subscribed to all of Home Assistant just to pass it on to a few tiles, and redrew itself (and the error guard of every tile) once a second while updates came in. It now has no such subscription. The tiles that read Home Assistant directly fetch what they need themselves: the weather tile watches its own weather entity, the calendar and tasks tiles read the connection when they need it.
+- Weather, calendar, tasks, slideshow slides, favourites, suggestions and the phone carousel show the same values as before and update at once.
+- Refactoring task 12 of the 2026-11-14 audit.
+
+**Measured** (mock home, 10 updates): updates of a device not on the start screen — start-screen redraws 3 → 0, tile error guards 12 → 0 (desktop and phone, unlocked and locked, Chromium and WebKit); updates of a device in the list but without a tile 13 → 10 (the rest is the list itself); reconnect 2 → 1. The weather tile now redraws twice per weather update instead of about once (its own watch plus the list) — weather updates are rare.
+
+**Checked**
+- Two review rounds: 1 small leftover removed.
+- Not checked: the ocean tile in the browser, weather plugin entities, a real Home Assistant reconnect, tablet, iPad, iPhone.
+
+**Bundle:** about 697 750 bytes gzip (0.2 KB smaller), about 2.3 KB below the limit.
+
 ## Version 1.1.2585 - 2026-12-06
 
 **Title:** 🌡️ Room headers in the device list redraw only when their own sensors change
