@@ -1,5 +1,24 @@
 # Versionsverlauf
 
+## Version 1.1.2584 - 2026-12-06
+
+**Title:** 🛡️ Icon sanitizer for universal devices, real card height, sections view
+
+**Tags:** security, wrapper
+
+- **Hardening:** the SVG icons of universal devices now pass the card's icon sanitizer in the detail view and on the device card, as the device list already did. These icons come from the card's own catalog and are stored per user, so this closes a gap rather than a known attack.
+- **Real card height:** the card now reports 14 rows (about 672 px) to the masonry layout instead of 10 (500 px), matching its actual height, so the dashboard no longer jumps when it loads.
+- **Sections view:** new grid options so the card spans the full width with automatic height.
+- Three start-up console messages removed; "Custom element registered" is now an info message.
+- Docs: the security notes claimed that `card_height` is clamped to 50–4000 px; the code only accepts a positive number. Corrected.
+- Based on an external review of the repository, checked against the source before building.
+
+**Checked**
+- The card loads without errors; card size 14 and full-width grid options read back from the element.
+- Not checked: a real Home Assistant sections view, masonry view on a tablet, iPad.
+
+**Bundle:** about 697 870 bytes gzip (+68 bytes), about 2.1 KB below the limit.
+
 ## Version 1.1.2583 - 2026-12-06
 
 **Title:** 💡 Suggestions show the live state (a light switched off no longer stays "On")

@@ -128,7 +128,7 @@ The following protections are in place. Each links back to the release that intr
 
 ### Configuration validation
 
-- **`setConfig` type-checks** (v1.1.1616): the Lovelace `setConfig(config)` entry point rejects non-object configurations and coerces `card_height` to a finite number clamped to `[50, 4000]` pixels. Garbage YAML cannot corrupt the layout.
+- **`setConfig` type-checks** (v1.1.1616): the Lovelace `setConfig(config)` entry point rejects non-object configurations and accepts `card_height` only as a positive finite number (anything else is ignored). There is no upper or lower clamp beyond that; corrected in v1.1.2584 — an earlier version of this note claimed a `[50, 4000]` clamp that the code never had.
 
 ### Defense in depth
 
