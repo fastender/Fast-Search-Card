@@ -1,5 +1,23 @@
 # Versionsverlauf
 
+## Version 1.1.2585 - 2026-12-06
+
+**Title:** 🌡️ Room headers in the device list redraw only when their own sensors change
+
+**Tags:** performance, refactoring
+
+- The temperature and humidity shown in each room header of the device list used to redraw on every Home Assistant update of any device — every header, twice per update while the list was open, and even with the list closed or behind an open detail view. Each header now listens only to its own two sensors and redraws when one of them changes; while the list is closed or covered it waits and shows the current value as soon as it is visible again.
+- A shared helper now watches a device by its ID (used by the room headers and the device panel of universal devices); the start screen and the detail view will follow.
+- Refactoring task 10 of the 2026-11-14 audit.
+
+**Measured** (609 entities, 8 rooms with sensors, 10 updates each): room-header redraws — updates of other devices in the open list 160 → 0, device without room 80 → 0, own room sensor 160 (all 8 headers) → 10 (only that room), list closed 80 → 0, detail open 80 → 0; values identical and fresh after reopening. All redraws in the card for the first case 1 975 → 1 495. Chromium and WebKit alike.
+
+**Checked**
+- Two review rounds: 2 small defects fixed (outdated comments; the first frame after reopening could show the old value).
+- Not checked: the universal-device panel through the interface (only the helper was compared), a real Home Assistant, tablet, iPad, phone width.
+
+**Bundle:** about 697 990 bytes gzip (+124 bytes), about 2.0 KB below the limit.
+
 ## Version 1.1.2584 - 2026-12-06
 
 **Title:** 🛡️ Icon sanitizer for universal devices, real card height, sections view
