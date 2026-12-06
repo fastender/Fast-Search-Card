@@ -1,5 +1,24 @@
 # Versionsverlauf
 
+## Version 1.1.2587 - 2026-12-06
+
+**Title:** 🔍 Open detail view listens only to its own device
+
+**Tags:** performance, detail-view, refactoring
+
+- With a detail view open, every Home Assistant update of any other device used to redraw the search field and the detail view behind the scenes. The detail view now follows only the device it shows; the search list behind it stops updating while the detail is open and shows the fresh state when you go back.
+- Every value in the detail view (state, brightness, temperature, position, media, camera, sensor, weather, universal-device quick values) still updates at once.
+- Refactoring task 13 of the 2026-11-14 audit.
+
+**Measured** (516 entities, 10 updates of another device, per device type light, climate, cover, media player, camera, sensor, weather, universal device): redraws of search field, detail view and its left pane 10–11 → 0 each; all redraws in the card e.g. light 1 257 → 575, camera 690 → 240. Detail texts after each own update identical before and after.
+
+**Checked**
+- Two review rounds: 1 defect fixed (with two cards on one page the detail view could read the other card's device list).
+- Known and left as is: the controls tab still redraws on every update; it is the next candidate.
+- Not checked: dragging sliders by hand in the detail, a real Home Assistant, tablet, iPad.
+
+**Bundle:** about 697 960 bytes gzip (+212 bytes), about 2.0 KB below the limit.
+
 ## Version 1.1.2586 - 2026-12-06
 
 **Title:** 🏠 Start screen no longer redraws on every Home Assistant update
