@@ -1,5 +1,23 @@
 # Versionsverlauf
 
+## Version 1.1.2583 - 2026-12-06
+
+**Title:** 💡 Suggestions show the live state (a light switched off no longer stays "On")
+
+**Tags:** bugfix, start-screen, search
+
+- **Bugfix.** The suggestions on the start screen (suggestions tile, the "Suggestions" tab of the large tile, the phone carousel) and the "Suggestions" tab in the search showed each device as it was when the suggestions were last computed — up to five minutes earlier, longer in deep rest or in a hidden tab. A light switched off kept showing "On". Suggestions now show the live device; their choice and order still come from the suggestion calculation. The favourites were not affected.
+- The "active" count on the suggestions chip in the search is live as well.
+- Updates of devices that are not shown still cause no redraw.
+
+**Measured** (mock home, light switched off): suggestions tile 0.5 s / 1.5 s / 8 s later — before "On" each time, now "Off" from 0.5 s on (desktop, phone, WebKit); search tab "Suggestions" — "licht 1 On" in "Frequently used 6" before, "licht 1 Off" in "Frequently used 5" now. 20 updates of devices not shown: 0 changes on the start screen before and after. The fault existed since at least 1.1.2500.
+
+**Checked**
+- Two review rounds without findings.
+- Not checked: a real Home Assistant, tablet, iPhone.
+
+**Bundle:** about 697 800 bytes gzip (+171 bytes), about 2.2 KB below the limit.
+
 ## Version 1.1.2582 - 2026-11-21
 
 **Title:** 🧩 Feed views share one header helper (search focus, chip arrows, scroll fade)
